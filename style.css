@@ -1,0 +1,229 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Body background (dark theme) */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  background: linear-gradient(135deg, #0d0d0d, #2c2c3e);
+  padding: 20px;
+}
+
+
+/* Optional: add spacing between header, tagline, and container */
+.container {
+  margin-top: 20px; /* spacing below tagline */
+}
+
+header {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Tagline styling */
+.tagLine {
+  font-size: 16px;
+  color: #d1d1d1;
+  text-align: center;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+/* Container background (dark glass effect) */
+.container {
+  width: 100%;
+  max-width: 550px;
+  background: rgba(30, 30, 30, 0.6);  /* Dark glass */
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  padding: 25px;
+  animation: fadeIn 0.8s ease;
+}
+
+
+/* Input bar + button */
+.input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.inputBar {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.85);
+  transition: 0.3s;
+}
+
+.inputBar:focus {
+  background: #fff;
+  box-shadow: 0 0 6px rgba(116, 235, 213, 0.8);
+}
+
+.Add-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.Add-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+/* Progress bar */
+.progressBar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #6dd5ed, #2193b0);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+/* Todos container */
+.todos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual todo */
+.wholeTodo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, background 0.3s;
+}
+
+.wholeTodo:hover {
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Check button */
+.checkBtn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #4caf50;
+  cursor: pointer;
+  background: white;
+  transition: background 0.3s;
+}
+
+.checkBtn:hover {
+  background: #a5d6a7;
+}
+
+/* Todo text */
+.todoInfo {
+  flex: 1;
+  font-size: 16px;
+  color: #333;
+  word-wrap: break-word;
+}
+
+.todoInfo.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Edit & Delete buttons */
+.editBtn, .deleteBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.editBtn {
+  background: #ffd54f;
+  color: #333;
+}
+
+.editBtn:hover {
+  background: #ffca28;
+  transform: translateY(-2px);
+}
+
+.deleteBtn {
+  background: #e57373;
+  color: #fff;
+}
+
+.deleteBtn:hover {
+  background: #ef5350;
+  transform: translateY(-2px);
+}
+
+/* Edit input */
+.editInput {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  font-size: 15px;
+  outline: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .input {
+    flex-direction: column;
+  }
+  .Add-btn {
+    width: 100%;
+  }
+  .wholeTodo {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .editBtn, .deleteBtn {
+    flex: 1;
+    text-align: center;
+  }
+}
